@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نظام الطباعة العربي — RTL Rules</title>
+<meta name="description" content="نظام طباعة عربي عملي: سلّم أحجام، قواعد RTL، الأرقام والاتجاه المختلط، ومكوّنات واجهة — كل قاعدة بتجربتها حية.">
+<style>
+  :root{
+    --cream:#faf5ec; --cream-2:#f3e9d8; --ink:#241a1c; --muted:#6f5f5a; --line:#e6d9c6;
+    --maroon:#7a1f2b; --gold:#c6a15b; --gold-soft:#e6d3a8; --white:#fffdf8;
+    --ok:#2f8f5b; --bad:#b4453f; --code:#2b2325;
+    --fs:17px; --lh:1.85; --ls:0px; --mw:34em;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);line-height:1.8;
+    font-family:"Segoe UI","Noto Naskh Arabic","Dubai","Sakkal Majalla",Tahoma,Arial,sans-serif}
+  a{color:var(--maroon)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{margin:0;line-height:1.35}
+  .bar{position:sticky;top:0;z-index:30;background:rgba(250,245,236,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .bar-in{max-width:1080px;margin:0 auto;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem}
+  header.hero{padding:52px 0 34px;background:
+    radial-gradient(700px 300px at 85% -12%,rgba(198,161,91,.3),transparent 62%),
+    radial-gradient(500px 260px at 0 110%,rgba(122,31,43,.1),transparent 60%)}
+  .kicker{color:var(--gold);font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+  header.hero h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+  header.hero p{color:#4c3d39;max-width:44em;margin:0}
+  section{padding:40px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:44em;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(1.3rem,2.4vw,1.85rem);margin-bottom:8px}
+  .sec-head p{color:var(--muted);margin:0;font-size:.94rem}
+
+  /* tester */
+  .tester{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start}
+  @media (max-width:900px){.tester{grid-template-columns:1fr}}
+  .panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .ctrl{margin-bottom:14px}
+  .ctrl label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .ctrl label b{color:var(--maroon);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--maroon)}
+  .sample{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;min-height:220px}
+  .sample p{margin:0;font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);max-width:var(--mw)}
+  .metrics{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:.76rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px}
+  .metrics b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .hint{font-size:.8rem;margin-top:10px;padding:9px 12px;border-radius:9px}
+  .hint.good{background:#e9f4ee;color:#1d6a44}
+  .hint.warn{background:#fdf1dc;color:#8a5a12}
+
+  /* scale */
+  .scale div{display:flex;align-items:baseline;gap:16px;border-bottom:1px dashed var(--line);padding:10px 0;flex-wrap:wrap}
+  .scale .meta{min-width:150px;font-size:.74rem;color:var(--muted);direction:ltr;text-align:start}
+
+  /* rules */
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:860px){.rules{grid-template-columns:1fr}}
+  .rule{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .rule h4{font-size:.95rem;margin-bottom:6px;color:var(--maroon)}
+  .rule p{font-size:.87rem;color:#4c3d39;margin:0 0 8px}
+  .demo{background:var(--cream-2);border-radius:9px;padding:10px 12px;font-size:.9rem;margin-bottom:6px}
+  .demo.bad{border-inline-start:3px solid var(--bad)}
+  .demo.good{border-inline-start:3px solid var(--ok)}
+  .lbl{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+  /* bidi toggle */
+  .toggle{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .toggle button{border:0;background:transparent;padding:7px 16px;font-family:inherit;font-size:.82rem;cursor:pointer;color:#5b4a44}
+  .toggle button.on{background:var(--maroon);color:#fff;font-weight:700}
+
+  /* components */
+  .kit{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:860px){.kit{grid-template-columns:1fr}}
+  .kitcard{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .kitcard h4{font-size:.85rem;color:var(--muted);margin-bottom:12px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:9px 16px;font-family:inherit;font-size:.88rem;
+    font-weight:700;cursor:pointer;border:1px solid transparent;transition:.15s}
+  .btn-main{background:var(--maroon);color:#fff}
+  .btn-main:hover{background:#5b1620}
+  .btn-line{background:transparent;color:var(--maroon);border-color:var(--maroon)}
+  .btn:focus-visible,input:focus-visible{outline:3px solid rgba(198,161,91,.7);outline-offset:2px}
+  .field{width:100%;font-family:inherit;font-size:.9rem;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--cream)}
+  .alert{border-radius:10px;padding:11px 13px;font-size:.87rem;margin-bottom:8px}
+  .alert.ok{background:#e9f4ee;color:#1d6a44;border-inline-start:4px solid var(--ok)}
+  .alert.err{background:#fbe9e8;color:#8f2f2a;border-inline-start:4px solid var(--bad)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:.78rem;color:#5b4a44;background:var(--cream)}
+  .tokens{background:var(--code);color:#e9e2d8;border-radius:12px;padding:14px;font-size:.78rem;direction:ltr;text-align:left;overflow-x:auto}
+  .tokens code{font-family:ui-monospace,Consolas,monospace;white-space:pre}
+  footer{background:var(--ink);color:#a99c93;font-size:.82rem;padding:24px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--gold-soft);text-decoration:none}
+  .toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;background:var(--ink);color:var(--cream);
+    padding:9px 16px;border-radius:99px;font-size:.84rem;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#7a1f2b"/>
+        <path d="M12 29V17a8 8 0 0 1 16 0v12" fill="none" stroke="#c6a15b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 29h4v-5h4v-5h4v-5" fill="none" stroke="#faf5ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      نظام الطباعة العربي
+    </div>
+    <span style="font-size:.78rem;color:var(--muted)">RTL · قواعد عملية</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Design system</div>
+    <h1>العربي بيتظبط بالحجم والسطر، مش بنوع الخط</h1>
+    <p>نظام طباعة عربي مبني على قرارات قابلة للقياس: سلّم أحجام، ارتفاع سطر، طول سطر، وقواعد للاتجاه المختلط والأرقام. كل قاعدة هنا ليها عرض حي — تغيّر الرقم وتشوف النتيجة.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>١. جرّب بنفسك</h2>
+      <p>حرّك المتغيّرات وشوف النص بيتغيّر. المؤشرات تحت بتقولك إذا كانت القيم في المدى المريح للقراءة العربية.</p>
+    </div>
+    <div class="tester">
+      <div class="panel">
+        <div class="ctrl">
+          <label for="fs">حجم الخط <b id="fsV">17px</b></label>
+          <input type="range" id="fs" min="13" max="26" step="1" value="17">
+        </div>
+        <div class="ctrl">
+          <label for="lh">ارتفاع السطر <b id="lhV">1.85</b></label>
+          <input type="range" id="lh" min="130" max="220" step="5" value="185">
+        </div>
+        <div class="ctrl">
+          <label for="ls">تباعد الحروف <b id="lsV">0px</b></label>
+          <input type="range" id="ls" min="-5" max="10" step="5" value="0">
+        </div>
+        <div class="ctrl">
+          <label for="mw">طول السطر <b id="mwV">34em</b></label>
+          <input type="range" id="mw" min="20" max="70" step="2" value="34">
+        </div>
+      </div>
+      <div class="panel">
+        <div class="sample">
+          <p>التعلّم مش قراية. المتدرب بيفتح الشاشة، بيقرأ سطرين، وبعدها بياخد قرار. لو القرار واضح والتغذية الراجعة جايّة في وقتها، المعلومة بتفضل. ولو المحتوى كله نص متلزق من غير فواصل، العين بتتعب قبل ما توصل لفكرة واحدة.</p>
+        </div>
+        <div class="metrics">
+          <span>الحجم: <b id="mFs">17px</b></span>
+          <span>السطر: <b id="mLh">1.85</b></span>
+          <span>العرض: <b id="mMw">34em</b></span>
+          <span>تقدير الأحرف في السطر: <b id="mChars">—</b></span>
+        </div>
+        <div class="hint good" id="hint">القيم في المدى المريح.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>٢. سلّم الأحجام</h2>
+      <p>سبع درجات، وكل درجة ليها ارتفاع سطر محدد. العربي محتاج ارتفاع أعلى من اللاتيني في النص الطويل — التشكيل والصواعد بتاكل مساحة.</p>
+    </div>
+    <div class="scale">
+      <div><span class="meta">Display · 44 / 1.2</span><span style="font-size:2.75rem;font-weight:800;line-height:1.2">عنوان غلاف</span></div>
+      <div><span class="meta">H1 · 34 / 1.3</span><span style="font-size:2.125rem;font-weight:700;line-height:1.3">عنوان قسم</span></div>
+      <div><span class="meta">H2 · 26 / 1.35</span><span style="font-size:1.625rem;font-weight:700;line-height:1.35">عنوان فرعي</span></div>
+      <div><span class="meta">H3 · 20 / 1.45</span><span style="font-size:1.25rem;font-weight:700;line-height:1.45">عنوان كارت</span></div>
+      <div><span class="meta">Body · 17 / 1.85</span><span style="font-size:1.0625rem;line-height:1.85">نص الشرح — أطول ارتفاع سطر في السلّم.</span></div>
+      <div><span class="meta">Small · 15 / 1.75</span><span style="font-size:.9375rem;color:var(--muted)">ملاحظات وتفاصيل.</span></div>
+      <div><span class="meta">Caption · 12.5 / 1.6</span><span style="font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--gold)">LABEL</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>٣. الاتجاه المختلط (Bidi)</h2>
+      <p>أكتر حاجة بتتكسر في التصميم العربي: جملة فيها مصطلح إنجليزي ورقم. جرّب التبديل بين النسختين.</p>
+    </div>
+    <div class="toggle" id="bidiToggle">
+      <button type="button" class="on" data-mode="broken">النسخة المكسورة</button>
+      <button type="button" data-mode="fixed">النسخة المظبوطة</button>
+    </div>
+    <div class="demo bad" id="bidiDemo" style="font-size:1rem"></div>
+    <p style="font-size:.84rem;color:var(--muted);margin-top:10px">
+      الحل: عزل النص اللاتيني أو الرقم بـ<code style="direction:ltr;display:inline-block">&lt;bdi&gt;</code> أو محرف العزل
+      <code style="direction:ltr;display:inline-block">U+2066 … U+2069</code>، أو حصر الاتجاه على العنصر نفسه.
+      القاعدة: أي قيمة تقنية (إصدار، رقم إصدار، اسم ملف) بتتعزل لوحدها.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>٤. قواعد بتتكرر في كل مشروع</h2>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <h4>الأرقام: اختار نظام واحد</h4>
+        <p>في المحتوى التدريبي العربي: أرقام عربية-هندية (٠١٢٣) للنصوص السردية، وأرقام غربية (0123) للأكواد وإصدارات الملفات والدرجات الرقمية.</p>
+        <div class="demo bad"><span class="lbl">مختلط</span> الموديول فيه ٨ أسئلة و12 دقيقة و٣ محاولات.</div>
+        <div class="demo good"><span class="lbl">موحّد</span> الموديول فيه ٨ أسئلة و١٢ دقيقة و٣ محاولات.</div>
+      </div>
+      <div class="rule">
+        <h4>الترقيم العربي مش اللاتيني</h4>
+        <p>الفاصلة «،» والفاصلة المنقوطة «؛» والاستفهام «؟». علامة الاستفهام اللاتينية في جملة عربية بتقلب مكانها.</p>
+        <div class="demo bad"><span class="lbl">خطأ</span> خلّصت الموديول?</div>
+        <div class="demo good"><span class="lbl">صح</span> خلّصت الموديول؟</div>
+      </div>
+      <div class="rule">
+        <h4>المدى والشرطة</h4>
+        <p>المدى بياخد شرطة طويلة (–) مش شرطة قصيرة (-)، وبدون مسافات. المسافة حوالين الشرطة بتخليها طرح.</p>
+        <div class="demo bad"><span class="lbl">ملتبس</span> ٥ - ١٠ دقائق</div>
+        <div class="demo good"><span class="lbl">واضح</span> ٥–١٠ دقائق</div>
+      </div>
+      <div class="rule">
+        <h4>ممنوع التطويل (الكشيدة) للتبرير</h4>
+        <p>الكشيدة بتخلي النص يبان كأنه متباعد بشكل غلط، وبتكسر القراءة. لو محتاج عرض ثابت، غيّر المسافات بين الكلمات مش الحروف.</p>
+        <div class="demo bad"><span class="lbl">خطأ</span> الـتـعـلـيـم الـرقـمـي مـهـم</div>
+        <div class="demo good"><span class="lbl">صح</span> التعليم الرقمي مهم</div>
+      </div>
+      <div class="rule">
+        <h4>التشكيل للتوضيح بس</h4>
+        <p>التشكيل الكامل بيبطّئ القراءة. بيتستخدم في الكلمات الملتبسة أو مصطلح جديد أول مرة.</p>
+        <div class="demo good"><span class="lbl">مقبول</span> «المُتدرب» أول مرة، وبعدها «المتدرب».</div>
+      </div>
+      <div class="rule">
+        <h4>خطوط النظام قبل الخطوط المستضافة</h4>
+        <p>صفحات التدريب بتفتح جوّه شبكات مقفولة. الخط اللي مش بيحمّل بيوقّف الصفحة. النظام بيستخدم حزمة خطوط موجودة في الجهاز.</p>
+        <div class="demo good" style="direction:ltr;text-align:left;font-size:.78rem">"Segoe UI", "Noto Naskh Arabic", "Dubai", Tahoma, Arial, sans-serif</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>٥. مكوّنات واجهة RTL</h2>
+      <p>كل مكوّن مبني بخصائص منطقية (<code style="direction:ltr;display:inline-block">margin-inline</code> و<code style="direction:ltr;display:inline-block">inset-inline</code>) — يعني بيقلب لوحده من غير CSS تاني.</p>
+    </div>
+    <div class="kit">
+      <div class="kitcard">
+        <h4>أزرار</h4>
+        <button class="btn btn-main" type="button">ابدأ الموديول</button>
+        <button class="btn btn-line" type="button" style="margin-inline-start:8px">رجوع</button>
+      </div>
+      <div class="kitcard">
+        <h4>حقل إدخال</h4>
+        <label for="demoField" style="font-size:.78rem;color:var(--muted);display:block;margin-bottom:5px">اسم المتدرب</label>
+        <input class="field" id="demoField" type="text" placeholder="اكتب الاسم…">
+      </div>
+      <div class="kitcard">
+        <h4>رسائل التغذية الراجعة</h4>
+        <div class="alert ok">صح — ده الإجراء المناسب في الحالة دي.</div>
+        <div class="alert err">مش دقيق — راجع الخطوة الأولى.</div>
+      </div>
+      <div class="kitcard">
+        <h4>وسوم</h4>
+        <div class="chips"><span class="chip">٨ أسئلة</span><span class="chip">١٠ دقائق</span><span class="chip">SCORM 1.2</span><span class="chip">عربي RTL</span></div>
+      </div>
+      <div class="kitcard" style="grid-column:1/-1">
+        <h4>رموز التصميم (CSS Tokens)</h4>
+        <div class="tokens"><code>:root{
+  --fs-body: 17px;      /* 1.0625rem */
+  --lh-body: 1.85;      /* نص طويل */
+  --lh-head: 1.3;       /* عناوين */
+  --measure: 34em;      /* طول السطر */
+  --radius: 10px;
+  --focus: 3px solid rgba(198,161,91,.7);
+}</code></div>
+        <button class="btn btn-line" id="copyTokens" type="button" style="margin-top:10px">انسخ الرموز</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> نظام الطباعة العربي — فاطمة عبد الفتاح.</span>
+    <span><a href="https://github.com/karoura00-lab" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var fs = document.getElementById('fs'), lh = document.getElementById('lh'),
+      ls = document.getElementById('ls'), mw = document.getElementById('mw');
+  var hint = document.getElementById('hint');
+
+  function update(){
+    var size = +fs.value, lineH = (+lh.value)/100, lsV = (+ls.value)/10, mwV = +mw.value;
+    root.style.setProperty('--fs', size + 'px');
+    root.style.setProperty('--lh', lineH.toFixed(2));
+    root.style.setProperty('--ls', lsV.toFixed(1) + 'px');
+    root.style.setProperty('--mw', mwV + 'em');
+
+    document.getElementById('fsV').textContent = size + 'px';
+    document.getElementById('lhV').textContent = lineH.toFixed(2);
+    document.getElementById('lsV').textContent = lsV.toFixed(1) + 'px';
+    document.getElementById('mwV').textContent = mwV + 'em';
+    document.getElementById('mFs').textContent = size + 'px';
+    document.getElementById('mLh').textContent = lineH.toFixed(2);
+    document.getElementById('mMw').textContent = mwV + 'em';
+
+    // rough Arabic char-per-line estimate: average glyph advance ~0.52em
+    var chars = Math.round(mwV / 0.52);
+    document.getElementById('mChars').textContent = chars;
+
+    var issues = [];
+    if (lineH < 1.6) issues.push('ارتفاع السطر أقل من ١٫٦ — العربي محتاج ١٫٧ على الأقل للنص الطويل');
+    if (lsV > 0.4) issues.push('تباعد الحروف بيزوّد فوق ٠٫٤px — بيكسر اتصال الحروف');
+    if (chars > 80) issues.push('السطر أطول من ٨٠ حرف — العين بتضيع السطر في الرجوع');
+    if (chars < 45) issues.push('السطر قصير أوي — القراءة بتتقطع');
+    if (size < 15) issues.push('حجم أقل من ١٥px صعب على شاشات الموبايل');
+
+    if (issues.length) {
+      hint.className = 'hint warn';
+      hint.textContent = '⚠ ' + issues[0];
+    } else {
+      hint.className = 'hint good';
+      hint.textContent = 'القيم في المدى المريح: ' + chars + ' حرف تقريبًا في السطر، وارتفاع ' + lineH.toFixed(2) + '.';
+    }
+  }
+  [fs, lh, ls, mw].forEach(function(el){ el.addEventListener('input', update); });
+  update();
+
+  /* bidi demo */
+  var brokenText = 'راجع ملف imsmanifest.xml المرفق في الحزمة (SCORM 1.2) قبل الرفع.';
+  var fixedText  = 'راجع ملف \u2066imsmanifest.xml\u2069 المرفق في الحزمة \u2066(SCORM 1.2)\u2069 قبل الرفع.';
+  var demo = document.getElementById('bidiDemo');
+  demo.textContent = brokenText;
+  var tg = document.getElementById('bidiToggle');
+  tg.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    Array.prototype.forEach.call(tg.children, function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    if (b.getAttribute('data-mode') === 'fixed') {
+      demo.textContent = fixedText; demo.className = 'demo good';
+    } else {
+      demo.textContent = brokenText; demo.className = 'demo bad';
+    }
+  });
+
+  /* copy tokens */
+  var toast = document.getElementById('toast'), tt;
+  function say(m){ toast.textContent = m; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('on'); }, 1800); }
+  document.getElementById('copyTokens').addEventListener('click', function(){
+    var text = ':root{\n  --fs-body: 17px;\n  --lh-body: 1.85;\n  --lh-head: 1.3;\n  --measure: 34em;\n  --radius: 10px;\n  --focus: 3px solid rgba(198,161,91,.7);\n}';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ say('تم نسخ الرموز'); }).catch(function(){ say('النسخ مش متاح'); });
+    } else { say('النسخ مش متاح'); }
+  });
+
+  document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
